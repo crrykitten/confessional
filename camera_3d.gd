@@ -7,7 +7,7 @@ func _ready():
 func _input(event):
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			rotation.y -= event.relative.x * sensitivity
+			get_parent().rotate_y(-event.relative.x * sensitivity)
 			rotation.x -= event.relative.y * sensitivity
 			rotation.x = clamp(
 				rotation.x,
@@ -19,4 +19,6 @@ func _input(event):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	if event is InputEventMouseButton and event.pressed:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			get_viewport().set_input_as_handled()
