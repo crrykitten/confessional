@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://bokds0eil3bxu"]
+
+[ext_resource type="Script" uid="uid://cq2xq5bmv7dpg" path="res://camera_3d.gd" id="1_eap2y"]
+[ext_resource type="Shader" uid="uid://cfdkikym6o1hm" path="res://confessionall.gdshader" id="1_thc8k"]
+[ext_resource type="Script" uid="uid://bkbcpysyqrqbx" path="res://grille.gd" id="2_2hc3k"]
+[ext_resource type="Script" uid="uid://bcqc4hlg6grf0" path="res://candlelight.gd" id="3_5qlv0"]
+[ext_resource type="Script" uid="uid://cwt3khq7f140u" path="res://candle.gd" id="4_0s4em"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jsp2"]
+albedo_color = Color(0.14117648, 0.09019608, 0.06666667, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kihy1"]
+size = Vector3(2.5, 0.1, 2.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_thc8k"]
+render_priority = 0
+shader = ExtResource("1_thc8k")
+shader_parameter/wood_dark = Color(0.045, 0.018, 0.009, 1)
+shader_parameter/wood_light = Color(0.22, 0.085, 0.035, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_la47n"]
+size = Vector3(2.5, 2.5, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5qlv0"]
+albedo_color = Color(0.21960784, 0.13725491, 0.09803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s4em"]
+albedo_color = Color(0.21960784, 0.13725491, 0.09803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15jbs"]
+albedo_color = Color(0.3137255, 0.2, 0.13333334, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_60ky6"]
+size = Vector3(2.3, 0.08, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thc8k"]
+albedo_color = Color(0.21960784, 0.13725491, 0.09803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b6a6x"]
+size = Vector3(2.3, 0.79, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pxosx"]
+albedo_color = Color(0.21960784, 0.13725491, 0.09803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ikoqi"]
+size = Vector3(2.3, 0.7, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7c54"]
+albedo_color = Color(0.21960784, 0.13725491, 0.09803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rdea0"]
+size = Vector3(0.25, 1.01, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_880lv"]
+albedo_color = Color(0.21960784, 0.13725491, 0.09803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x4thf"]
+size = Vector3(0.25, 1.01, 0.1)
+
+[sub_resource type="Environment" id="Environment_kihy1"]
+background_mode = 1
+ambient_light_color = Color(0.14117648, 0.13725491, 0.20784314, 1)
+ambient_light_energy = 0.15
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+
+[node name="Confessional" type="Node3D" unique_id=1338309104]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2121479777]
+material_override = SubResource("StandardMaterial3D_7jsp2")
+mesh = SubResource("BoxMesh_kihy1")
+
+[node name="Backwall" type="MeshInstance3D" parent="." unique_id=74276880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 1.2)
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("BoxMesh_la47n")
+
+[node name="Leftwall" type="MeshInstance3D" parent="." unique_id=1818871304]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2, 1.3, 0)
+material_override = SubResource("StandardMaterial3D_5qlv0")
+mesh = SubResource("BoxMesh_la47n")
+
+[node name="Rightwall" type="MeshInstance3D" parent="." unique_id=494560126]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.2, 1.3, 0)
+material_override = SubResource("StandardMaterial3D_0s4em")
+mesh = SubResource("BoxMesh_la47n")
+
+[node name="Desk" type="MeshInstance3D" parent="." unique_id=529719770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.875)
+material_override = SubResource("StandardMaterial3D_15jbs")
+mesh = SubResource("BoxMesh_60ky6")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=968996569]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 1.35, 0.25)
+current = true
+script = ExtResource("1_eap2y")
+
+[node name="Frontbottom" type="MeshInstance3D" parent="." unique_id=382061101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, -1.2)
+material_override = SubResource("StandardMaterial3D_thc8k")
+mesh = SubResource("BoxMesh_b6a6x")
+
+[node name="Fronttop" type="MeshInstance3D" parent="." unique_id=816331784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -1.2)
+material_override = SubResource("StandardMaterial3D_pxosx")
+mesh = SubResource("BoxMesh_ikoqi")
+
+[node name="Frontleft" type="MeshInstance3D" parent="." unique_id=2105322445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.025, 1.345, -1.2)
+material_override = SubResource("StandardMaterial3D_p7c54")
+mesh = SubResource("BoxMesh_rdea0")
+
+[node name="Frontright" type="MeshInstance3D" parent="." unique_id=1034814098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.025, 1.345, -1.2)
+material_override = SubResource("StandardMaterial3D_880lv")
+mesh = SubResource("BoxMesh_x4thf")
+
+[node name="Grille" type="Node3D" parent="." unique_id=1457347406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.345, -1.2)
+script = ExtResource("2_2hc3k")
+
+[node name="Candlelight" type="OmniLight3D" parent="." unique_id=1396270485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.15, -0.75)
+light_color = Color(1, 0.6666667, 0.33333334, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 2.5
+script = ExtResource("3_5qlv0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=604223200]
+environment = SubResource("Environment_kihy1")
+
+[node name="Candle" type="Node3D" parent="." unique_id=838965902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.84, -0.75)
+script = ExtResource("4_0s4em")
