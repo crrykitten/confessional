@@ -90,7 +90,9 @@ func find_desk_spot(camera: Camera3D) -> Variant:
 		return null
 	target = target.clamp(tabletop.position + WATCH_HALF_SIZE, tabletop.end - WATCH_HALF_SIZE)
 	var spot := desk.to_global(Vector3(target.x, surface.end.y, target.y))
-	return spot if is_clear(spot) else null
+	if is_clear(spot):
+		return spot
+	return null
 
 func is_on_booth_side(local_camera: Vector3) -> bool:
 	var surface := desk.get_aabb()
