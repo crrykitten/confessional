@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://booth_door.gd" id="1_door"]
+[ext_resource type="Shader" path="res://confessionall.gdshader" id="2_wood"]
+
+[sub_resource type="ShaderMaterial" id="DoorWood"]
+shader = ExtResource("2_wood")
+shader_parameter/wood_dark = Color(0.075, 0.028, 0.011, 1)
+shader_parameter/wood_light = Color(0.31, 0.13, 0.047, 1)
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+size = Vector3(0.88, 2.06, 0.075)
+
+[sub_resource type="BoxShape3D" id="DoorShape"]
+size = Vector3(0.88, 2.06, 0.075)
+
+[sub_resource type="BoxMesh" id="PanelMesh"]
+size = Vector3(0.69, 0.78, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.68, 0.46, 0.23, 1)
+metallic = 0.60
+roughness = 0.36
+
+[sub_resource type="SphereMesh" id="KnobMesh"]
+radius = 0.035
+height = 0.07
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_door")
+
+[node name="Leaf" type="AnimatableBody3D" parent="."]
+sync_to_physics = false
+
+[node name="Wood" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.45, 1.04, 0)
+material_override = SubResource("DoorWood")
+mesh = SubResource("DoorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Leaf"]
+position = Vector3(0.45, 1.04, 0)
+shape = SubResource("DoorShape")
+
+[node name="UpperPanel" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.44, 1.55, 0.038)
+material_override = SubResource("DoorWood")
+mesh = SubResource("PanelMesh")
+
+[node name="LowerPanel" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.44, 0.51, 0.038)
+material_override = SubResource("DoorWood")
+mesh = SubResource("PanelMesh")
+
+[node name="InsideKnob" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.76, 1.02, 0.06)
+material_override = SubResource("Brass")
+mesh = SubResource("KnobMesh")
+
+[node name="OutsideKnob" type="MeshInstance3D" parent="Leaf"]
+position = Vector3(0.76, 1.02, -0.06)
+material_override = SubResource("Brass")
+mesh = SubResource("KnobMesh")
+
+[node name="Controls" type="CanvasLayer" parent="."]
+
+[node name="Prompt" type="Label" parent="Controls"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160
+offset_right = 160
+offset_top = 24
+offset_bottom = 48
+mouse_filter = 2
+horizontal_alignment = 1
+theme_override_colors/font_outline_color = Color(0.13, 0.086, 0.059, 1)
+theme_override_constants/outline_size = 5

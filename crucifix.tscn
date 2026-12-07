@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.33, 0.16, 0.075, 1)
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.10, 0.045, 0.018, 1)
+emission_energy_multiplier = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.68, 0.48, 0.27, 1)
+metallic = 0.35
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.24, 0.14, 0.063, 1)
+emission_energy_multiplier = 0.30
+
+[sub_resource type="StandardMaterial3D" id="Cloth"]
+albedo_color = Color(0.78, 0.65, 0.46, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Box"]
+
+[sub_resource type="SphereMesh" id="Sphere"]
+radial_segments = 16
+rings = 8
+
+[node name="Crucifix" type="Node3D"]
+
+[node name="Upright" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.085, 0.57, 0.036)
+material_override = SubResource("Wood")
+mesh = SubResource("Box")
+
+[node name="Crossbeam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.115, 0)
+scale = Vector3(0.37, 0.075, 0.036)
+material_override = SubResource("Wood")
+mesh = SubResource("Box")
+
+[node name="Plaque" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.202, -0.025)
+scale = Vector3(0.066, 0.035, 0.014)
+material_override = SubResource("Brass")
+mesh = SubResource("Box")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0.013, 0.126, -0.033)
+rotation = Vector3(0, 0, -0.22)
+scale = Vector3(0.026, 0.037, 0.024)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="Torso" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.048, -0.038)
+scale = Vector3(0.048, 0.095, 0.029)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="LeftArm" type="MeshInstance3D" parent="."]
+position = Vector3(-0.078, 0.093, -0.032)
+rotation = Vector3(0, 0, 0.30)
+scale = Vector3(0.125, 0.024, 0.023)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="RightArm" type="MeshInstance3D" parent="."]
+position = Vector3(0.078, 0.093, -0.032)
+rotation = Vector3(0, 0, -0.30)
+scale = Vector3(0.125, 0.024, 0.023)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="LeftHand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.142, 0.114, -0.032)
+scale = Vector3(0.025, 0.018, 0.016)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="RightHand" type="MeshInstance3D" parent="."]
+position = Vector3(0.142, 0.114, -0.032)
+scale = Vector3(0.025, 0.018, 0.016)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="Drapery" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.007, -0.038)
+rotation = Vector3(0, 0, 0.10)
+scale = Vector3(0.053, 0.033, 0.032)
+material_override = SubResource("Cloth")
+mesh = SubResource("Sphere")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.012, -0.061, -0.034)
+rotation = Vector3(0, 0, 0.07)
+scale = Vector3(0.021, 0.096, 0.024)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.009, -0.062, -0.035)
+rotation = Vector3(0, 0, -0.13)
+scale = Vector3(0.021, 0.096, 0.024)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="Feet" type="MeshInstance3D" parent="."]
+position = Vector3(0.002, -0.108, -0.038)
+scale = Vector3(0.033, 0.020, 0.026)
+material_override = SubResource("Brass")
+mesh = SubResource("Sphere")
+
+[node name="Inscription" type="Label3D" parent="."]
+position = Vector3(0, 0.202, -0.033)
+rotation = Vector3(0, 3.1415927, 0)
+text = "INRI"
+font_size = 20
+pixel_size = 0.00065
+outline_size = 0
+modulate = Color(0.23, 0.12, 0.06, 1)
+double_sided = false

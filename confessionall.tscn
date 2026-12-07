@@ -5,14 +5,24 @@
 [ext_resource type="Script" uid="uid://bkbcpysyqrqbx" path="res://grille.gd" id="2_2hc3k"]
 [ext_resource type="Script" uid="uid://bcqc4hlg6grf0" path="res://candlelight.gd" id="3_5qlv0"]
 [ext_resource type="Script" uid="uid://cwt3khq7f140u" path="res://candle.gd" id="4_0s4em"]
-[ext_resource type="Script" path="res://bible.gd" id="6_bible"]
-[ext_resource type="Script" path="res://booth_player.gd" id="7_player"]
-[ext_resource type="Script" path="res://booth_chair.gd" id="8_chair"]
+[ext_resource type="Script" uid="uid://by07apxvaioos" path="res://bible.gd" id="6_bible"]
+[ext_resource type="Script" uid="uid://dsa54ijel7ief" path="res://booth_player.gd" id="7_player"]
+[ext_resource type="Script" uid="uid://c1otearju6yey" path="res://booth_chair.gd" id="8_chair"]
+
+[ext_resource type="Script" path="res://journal.gd" id="9_journal"]
+[ext_resource type="PackedScene" path="res://booth_door.tscn" id="10_door"]
+[ext_resource type="Script" path="res://pocket_watch.gd" id="11_watch"]
+[ext_resource type="PackedScene" path="res://crucifix.tscn" id="12_crucifix"]
+[ext_resource type="Script" path="res://church.gd" id="13_church"]
+[ext_resource type="Script" path="res://confessional_sign.gd" id="14_sign"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jsp2"]
 albedo_color = Color(0.14117648, 0.09019608, 0.06666667, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_kihy1"]
+size = Vector3(2.5, 0.1, 2.5)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(2.5, 0.1, 2.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_thc8k"]
@@ -24,11 +34,24 @@ shader_parameter/wood_light = Color(0.22, 0.085, 0.035, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_la47n"]
 size = Vector3(2.5, 2.5, 0.1)
 
+[sub_resource type="BoxShape3D" id="WallShape"]
+size = Vector3(2.5, 2.5, 0.1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15jbs"]
 albedo_color = Color(0.3137255, 0.2, 0.13333334, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_60ky6"]
 size = Vector3(2.3, 0.08, 0.65)
+
+[sub_resource type="BoxShape3D" id="DeskShape"]
+size = Vector3(2.3, 0.79, 0.65)
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+radius = 0.18
+height = 1.65
+
+[sub_resource type="BoxShape3D" id="ChairShape"]
+size = Vector3(0.44, 0.88, 0.44)
 
 [sub_resource type="BoxMesh" id="BoxMesh_b6a6x"]
 size = Vector3(2.3, 0.79, 0.1)
@@ -50,23 +73,11 @@ glow_enabled = true
 glow_intensity = 0.6
 glow_bloom = 0.05
 
-[sub_resource type="BoxShape3D" id="FloorShape"]
-size = Vector3(2.5, 0.1, 2.5)
-
-[sub_resource type="BoxShape3D" id="WallShape"]
-size = Vector3(2.5, 2.5, 0.1)
-
-[sub_resource type="BoxShape3D" id="DeskShape"]
-size = Vector3(2.3, 0.79, 0.65)
-
-[sub_resource type="BoxShape3D" id="ChairShape"]
-size = Vector3(0.44, 0.88, 0.44)
-
-[sub_resource type="CapsuleShape3D" id="PlayerShape"]
-radius = 0.18
-height = 1.65
+[sub_resource type="BoxMesh" id="OppositeFloorMesh"]
+size = Vector3(2.5, 0.1, 1.1)
 
 [sub_resource type="ShaderMaterial" id="PewWood"]
+render_priority = 0
 shader = ExtResource("1_thc8k")
 shader_parameter/wood_dark = Color(0.085, 0.033, 0.012, 1)
 shader_parameter/wood_light = Color(0.38, 0.19, 0.072, 1)
@@ -86,8 +97,47 @@ size = Vector3(0.09, 0.63, 0.48)
 [sub_resource type="BoxMesh" id="PewArm"]
 size = Vector3(0.13, 0.055, 0.51)
 
-[sub_resource type="BoxMesh" id="OppositeFloorMesh"]
+[sub_resource type="BoxMesh" id="BoothDoorSideFrontMesh"]
+size = Vector3(0.1, 2.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoothDoorSideFrontShape"]
+size = Vector3(0.1, 2.5, 1.5)
+
+[sub_resource type="BoxMesh" id="BoothDoorLintelMesh"]
+size = Vector3(0.1, 0.42, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoothDoorLintelShape"]
+size = Vector3(0.1, 0.42, 0.9)
+
+[sub_resource type="BoxMesh" id="PewLeftWallMesh"]
+size = Vector3(0.1, 2.5, 1.1)
+
+[sub_resource type="BoxShape3D" id="PewLeftWallShape"]
+size = Vector3(0.1, 2.5, 1.1)
+
+[sub_resource type="BoxMesh" id="PewDoorFrontJambMesh"]
+size = Vector3(0.1, 2.5, 0.1)
+
+[sub_resource type="BoxShape3D" id="PewDoorFrontJambShape"]
+size = Vector3(0.1, 2.5, 0.1)
+
+[sub_resource type="BoxMesh" id="PewDoorRearJambMesh"]
+size = Vector3(0.1, 2.5, 0.11)
+
+[sub_resource type="BoxShape3D" id="PewDoorRearJambShape"]
+size = Vector3(0.1, 2.5, 0.11)
+
+[sub_resource type="BoxMesh" id="PewDoorLintelMesh"]
+size = Vector3(0.1, 0.42, 0.9)
+
+[sub_resource type="BoxShape3D" id="PewDoorLintelShape"]
+size = Vector3(0.1, 0.42, 0.9)
+
+[sub_resource type="BoxShape3D" id="OppositeFloorShape"]
 size = Vector3(2.5, 0.1, 1.1)
+
+[sub_resource type="BoxShape3D" id="PewCollision"]
+size = Vector3(1.78, 0.98, 0.51)
 
 [node name="Confessional" type="Node3D" unique_id=1338309104]
 
@@ -95,46 +145,65 @@ size = Vector3(2.5, 0.1, 1.1)
 material_override = SubResource("StandardMaterial3D_7jsp2")
 mesh = SubResource("BoxMesh_kihy1")
 
+[node name="Solid" type="StaticBody3D" parent="Floor" unique_id=265604270]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Solid" unique_id=1069479211]
+shape = SubResource("FloorShape")
+
 [node name="Backwall" type="MeshInstance3D" parent="." unique_id=74276880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 1.2)
 material_override = SubResource("ShaderMaterial_thc8k")
 mesh = SubResource("BoxMesh_la47n")
+
+[node name="Solid" type="StaticBody3D" parent="Backwall" unique_id=1718272006]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Backwall/Solid" unique_id=1755859473]
+shape = SubResource("WallShape")
+
+[node name="Crucifix" parent="Backwall" instance=ExtResource("12_crucifix")]
+position = Vector3(0, 0.53, -0.068)
 
 [node name="Leftwall" type="MeshInstance3D" parent="." unique_id=1818871304]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2, 1.3, 0)
 material_override = SubResource("ShaderMaterial_thc8k")
 mesh = SubResource("BoxMesh_la47n")
 
-[node name="Rightwall" type="MeshInstance3D" parent="." unique_id=494560126]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.2, 1.3, 0)
-material_override = SubResource("ShaderMaterial_thc8k")
-mesh = SubResource("BoxMesh_la47n")
+[node name="Solid" type="StaticBody3D" parent="Leftwall" unique_id=2080161890]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Leftwall/Solid" unique_id=196517338]
+shape = SubResource("WallShape")
 
 [node name="Desk" type="MeshInstance3D" parent="." unique_id=529719770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.875)
 material_override = SubResource("StandardMaterial3D_15jbs")
 mesh = SubResource("BoxMesh_60ky6")
 
-[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("chair", "grille")]
-position = Vector3(0, 0.06, 0.67)
+[node name="Solid" type="StaticBody3D" parent="Desk" unique_id=1344734828]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk/Solid" unique_id=786315538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.355, 0)
+shape = SubResource("DeskShape")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1588454374 node_paths=PackedStringArray("chair", "grille")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.67)
 script = ExtResource("7_player")
 chair = NodePath("../Chair")
 grille = NodePath("../Grille")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-position = Vector3(0, 0.825, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=83969648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
 shape = SubResource("PlayerShape")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=968996569]
-position = Vector3(0, 1.52, 0)
-rotation = Vector3(-0.12, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 1.52, 0)
 current = true
 script = ExtResource("1_eap2y")
 
-[node name="Controls" type="CanvasLayer" parent="Player"]
+[node name="Controls" type="CanvasLayer" parent="Player" unique_id=383685266]
 
-[node name="SeatPrompt" type="Label" parent="Player/Controls"]
+[node name="SeatPrompt" type="Label" parent="Player/Controls" unique_id=1581526236]
 visible = false
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -143,18 +212,33 @@ offset_left = -120.0
 offset_top = 52.0
 offset_right = 120.0
 offset_bottom = 78.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.13, 0.086, 0.059, 1)
 theme_override_constants/outline_size = 5
 horizontal_alignment = 1
 
-[node name="Chair" type="Node3D" parent="."]
-position = Vector3(0, 0.05, -0.21)
+[node name="Chair" type="Node3D" parent="." unique_id=1272464903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.21)
 script = ExtResource("8_chair")
 
-[node name="Bible" type="Node3D" parent="."]
-position = Vector3(0.05, 0.84, -0.84)
+[node name="Solid" type="StaticBody3D" parent="Chair" unique_id=1912833599]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Chair/Solid" unique_id=1753167478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("ChairShape")
+
+[node name="Bible" type="Node3D" parent="." unique_id=1650429750 groups=["desk_props"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0.84, -0.865)
 script = ExtResource("6_bible")
+
+[node name="Journal" type="Node3D" parent="." groups=["desk_props"]]
+position = Vector3(-0.37, 0.84, -0.89)
+rotation = Vector3(0, -0.15, 0)
+script = ExtResource("9_journal")
+
+[node name="PocketWatch" type="Node3D" parent="." node_paths=PackedStringArray("desk")]
+position = Vector3(0.07, 0.84, -0.79)
+script = ExtResource("11_watch")
+desk = NodePath("../Desk")
 
 [node name="Frontbottom" type="MeshInstance3D" parent="." unique_id=382061101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, -1.2)
@@ -180,6 +264,11 @@ mesh = SubResource("BoxMesh_x4thf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.345, -1.2)
 script = ExtResource("2_2hc3k")
 
+[node name="Solid" type="StaticBody3D" parent="Grille" unique_id=1957522111]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grille/Solid" unique_id=593997957]
+shape = SubResource("WallShape")
+
 [node name="Candlelight" type="OmniLight3D" parent="." unique_id=1396270485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14560342, 1.15, -0.75)
 light_color = Color(1, 0.6666667, 0.33333334, 1)
@@ -191,99 +280,163 @@ script = ExtResource("3_5qlv0")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=604223200]
 environment = SubResource("Environment_kihy1")
 
-[node name="Candle" type="Node3D" parent="." unique_id=838965902]
+[node name="Candle" type="Node3D" parent="." unique_id=838965902 groups=["desk_props"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.84, -0.75)
 script = ExtResource("4_0s4em")
 
-[node name="OppositeWall" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.3, -2.35)
+[node name="OppositeWall" type="MeshInstance3D" parent="." unique_id=1703766788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -2.35)
 material_override = SubResource("ShaderMaterial_thc8k")
 mesh = SubResource("BoxMesh_la47n")
 
-[node name="OppositeLight" type="OmniLight3D" parent="."]
-position = Vector3(0.35, 1.52, -1.51)
+[node name="OppositeLight" type="OmniLight3D" parent="." unique_id=985285021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.52, -1.51)
 light_color = Color(1, 0.77, 0.5, 1)
 light_energy = 1.8
-omni_range = 1.65
 shadow_enabled = true
+omni_range = 1.65
 
-[node name="OppositeFloor" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0, -1.8)
+[node name="OppositeFloor" type="MeshInstance3D" parent="." unique_id=581974110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8)
 material_override = SubResource("StandardMaterial3D_7jsp2")
 mesh = SubResource("OppositeFloorMesh")
 
-[node name="ChurchPew" type="Node3D" parent="."]
-position = Vector3(0, 0.05, -2.0)
+[node name="ChurchPew" type="Node3D" parent="." unique_id=1434107633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -2.035)
 
-[node name="Seat" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(0, 0.45, 0)
+[node name="Seat" type="MeshInstance3D" parent="ChurchPew" unique_id=848210070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewSeat")
 
-[node name="Backrest" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(0, 0.71, -0.18)
-rotation = Vector3(-0.12, 0, 0)
+[node name="Backrest" type="MeshInstance3D" parent="ChurchPew" unique_id=668691734]
+transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 0.71, -0.18)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewBack")
 
-[node name="TopRail" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(0, 0.96, -0.21)
+[node name="TopRail" type="MeshInstance3D" parent="ChurchPew" unique_id=1052348199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.21)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewCap")
 
-[node name="LeftEnd" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(-0.84, 0.315, 0)
+[node name="LeftEnd" type="MeshInstance3D" parent="ChurchPew" unique_id=132343175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.315, 0)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewEnd")
 
-[node name="RightEnd" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(0.84, 0.315, 0)
+[node name="RightEnd" type="MeshInstance3D" parent="ChurchPew" unique_id=1492749574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.315, 0)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewEnd")
 
-[node name="LeftArmrest" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(-0.84, 0.65, 0)
+[node name="LeftArmrest" type="MeshInstance3D" parent="ChurchPew" unique_id=1916541178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.65, 0)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewArm")
 
-[node name="RightArmrest" type="MeshInstance3D" parent="ChurchPew"]
-position = Vector3(0.84, 0.65, 0)
+[node name="RightArmrest" type="MeshInstance3D" parent="ChurchPew" unique_id=1758131104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.65, 0)
 material_override = SubResource("PewWood")
 mesh = SubResource("PewArm")
 
-[node name="Solid" type="StaticBody3D" parent="Floor"]
+[node name="BoothDoorSideFront" type="StaticBody3D" parent="."]
+position = Vector3(1.2, 1.3, -0.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Solid"]
-shape = SubResource("FloorShape")
+[node name="Surface" type="MeshInstance3D" parent="BoothDoorSideFront"]
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("BoothDoorSideFrontMesh")
 
-[node name="Solid" type="StaticBody3D" parent="Backwall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoothDoorSideFront"]
+shape = SubResource("BoothDoorSideFrontShape")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Backwall/Solid"]
+[node name="BoothDoorLintel" type="StaticBody3D" parent="."]
+position = Vector3(1.2, 2.34, 0.7)
+
+[node name="Surface" type="MeshInstance3D" parent="BoothDoorLintel"]
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("BoothDoorLintelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoothDoorLintel"]
+shape = SubResource("BoothDoorLintelShape")
+
+[node name="PewLeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-1.2, 1.3, -1.8)
+
+[node name="Surface" type="MeshInstance3D" parent="PewLeftWall"]
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("PewLeftWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PewLeftWall"]
+shape = SubResource("PewLeftWallShape")
+
+[node name="PewDoorFrontJamb" type="StaticBody3D" parent="."]
+position = Vector3(1.2, 1.3, -1.29)
+
+[node name="Surface" type="MeshInstance3D" parent="PewDoorFrontJamb"]
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("PewDoorFrontJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PewDoorFrontJamb"]
+shape = SubResource("PewDoorFrontJambShape")
+
+[node name="PewDoorRearJamb" type="StaticBody3D" parent="."]
+position = Vector3(1.2, 1.3, -2.295)
+
+[node name="Surface" type="MeshInstance3D" parent="PewDoorRearJamb"]
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("PewDoorRearJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PewDoorRearJamb"]
+shape = SubResource("PewDoorRearJambShape")
+
+[node name="PewDoorLintel" type="StaticBody3D" parent="."]
+position = Vector3(1.2, 2.34, -1.79)
+
+[node name="Surface" type="MeshInstance3D" parent="PewDoorLintel"]
+material_override = SubResource("ShaderMaterial_thc8k")
+mesh = SubResource("PewDoorLintelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PewDoorLintel"]
+shape = SubResource("PewDoorLintelShape")
+
+[node name="Church" type="Node3D" parent="."]
+position = Vector3(5.5, 0, 0)
+script = ExtResource("13_church")
+wood = SubResource("PewWood")
+
+[node name="BoothDoor" parent="." instance=ExtResource("10_door")]
+position = Vector3(1.2, 0.05, 0.25)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="PewDoor" parent="." instance=ExtResource("10_door")]
+position = Vector3(1.2, 0.05, -2.24)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="ConfessionalSign" type="Node3D" parent="." node_paths=PackedStringArray("priest_door")]
+position = Vector3(1.28, 1.55, -0.545)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("14_sign")
+priest_door = NodePath("../BoothDoor/Leaf")
+
+[node name="AnnexLight" type="OmniLight3D" parent="."]
+position = Vector3(1.95, 2.2, -0.55)
+light_color = Color(1, 0.76, 0.47, 1)
+light_energy = 2.0
+omni_range = 3.2
+shadow_enabled = true
+
+[node name="Solid" type="StaticBody3D" parent="OppositeFloor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OppositeFloor/Solid"]
+shape = SubResource("OppositeFloorShape")
+
+[node name="Solid" type="StaticBody3D" parent="OppositeWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OppositeWall/Solid"]
 shape = SubResource("WallShape")
 
-[node name="Solid" type="StaticBody3D" parent="Leftwall"]
+[node name="Solid" type="StaticBody3D" parent="ChurchPew"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Leftwall/Solid"]
-shape = SubResource("WallShape")
-
-[node name="Solid" type="StaticBody3D" parent="Rightwall"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Rightwall/Solid"]
-shape = SubResource("WallShape")
-
-[node name="Solid" type="StaticBody3D" parent="Desk"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk/Solid"]
-position = Vector3(0, -0.355, 0)
-shape = SubResource("DeskShape")
-
-[node name="Solid" type="StaticBody3D" parent="Grille"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Grille/Solid"]
-shape = SubResource("WallShape")
-
-[node name="Solid" type="StaticBody3D" parent="Chair"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Chair/Solid"]
-position = Vector3(0, 0.44, 0)
-shape = SubResource("ChairShape")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChurchPew/Solid"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("PewCollision")
